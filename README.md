@@ -30,7 +30,7 @@ Pick a category, click generate, and get:
 No build step, no dependencies. One file.
 
 ```bash
-git clone https://github.com/<your-username>/codi-business-idea-generator.git
+git clone https://github.com/codi-startup/codi-business-idea-generator.git
 cd codi-business-idea-generator
 open index.html        # macOS
 # or just double-click index.html
