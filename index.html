@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CØDI — AI Business Idea Generator 2027</title>
+<meta name="description" content="Generate a 2027 AI business idea and a one-page blueprint in one click. Open source by CØDI.">
+<style>
+:root{--obsidian:#090C0A;--carbon:#171D19;--forest:#29382F;--emerald:#426B52;--sage:#A6B9A5;--mineral:#E7EAE3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--obsidian);color:var(--mineral);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+a{color:var(--sage)}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:800;letter-spacing:.04em}
+.logo span{color:var(--sage)}
+.tag{font-size:11px;letter-spacing:.32em;color:var(--sage);text-transform:uppercase}
+.cta{border:1px solid var(--emerald);color:var(--mineral);text-decoration:none;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600}
+.cta:hover{background:var(--emerald)}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.02;letter-spacing:-.02em;margin:56px 0 16px}
+h1 em{font-style:normal;color:var(--sage)}
+.sub{color:var(--sage);font-size:18px;max-width:640px;line-height:1.55}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 20px}
+.chip{background:var(--carbon);border:1px solid var(--forest);color:var(--mineral);padding:10px 18px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--emerald)}
+.chip.active{background:var(--emerald);border-color:var(--emerald)}
+.generate{background:var(--mineral);color:var(--obsidian);border:0;padding:16px 34px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer}
+.generate:hover{background:var(--sage)}
+.card{background:var(--carbon);border:1px solid var(--forest);border-radius:24px;padding:36px;margin-top:36px;display:none}
+.card.show{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
+.card h2{font-size:clamp(30px,5vw,48px);margin:10px 0 8px;letter-spacing:-.01em}
+.pitch{font-size:19px;line-height:1.55;color:var(--mineral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.cell{background:var(--obsidian);border:1px solid var(--forest);border-radius:16px;padding:18px}
+.cell h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+.cell p{line-height:1.5;font-size:15px}
+.steps{margin-top:28px}
+.steps h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.steps ol{margin-left:20px;line-height:1.9;font-size:16px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{background:var(--emerald);color:#fff;border:0;padding:13px 24px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid var(--forest);color:var(--mineral)}
+.btn:hover{filter:brightness(1.15)}
+.score{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;color:var(--sage);font-size:14px}
+.score b{color:var(--mineral);font-size:20px;display:block}
+footer{margin-top:64px;color:var(--sage);font-size:14px;line-height:1.7;border-top:1px solid var(--forest);padding-top:24px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--mineral);color:var(--obsidian);padding:12px 24px;border-radius:999px;font-weight:700;transition:transform .3s}
+.toast.show{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="logo">&lt;C<span>Ø</span>DI&gt;</div><div class="tag">Technology • Business • Intelligence</div></div>
+  <a class="cta" href="https://early-access.codi.business" target="_blank" rel="noopener">Early access →</a>
+</header>
+
+<h1>Your 2027 business,<br><em>one click away.</em></h1>
+<p class="sub">Pick a category, generate an AI-powered business idea, and get a one-page blueprint you can actually start with. Free and open source.</p>
+
+<div class="cats" id="cats"></div>
+<button class="generate" id="generate">Generate my idea →</button>
+
+<section class="card" id="card" aria-live="polite">
+  <div class="kicker" id="kicker"></div>
+  <h2 id="name"></h2>
+  <p class="pitch" id="pitch"></p>
+  <div class="score" id="score"></div>
+  <div class="grid" id="grid"></div>
+  <div class="steps"><h3>7-day launch plan</h3><ol id="steps"></ol></div>
+  <div class="actions">
+    <button class="btn" id="copy">Copy blueprint</button>
+    <button class="btn ghost" id="download">Download .md</button>
+    <button class="btn ghost" id="again">Generate another</button>
+  </div>
+</section>
+
+<footer>
+  Built by <strong>CØDI</strong> — the AI business builder. Turn any idea into a business: website, brand, store, or anything else, using AI.<br>
+  Coming soon. Join early access: <a href="https://early-access.codi.business" target="_blank" rel="noopener">early-access.codi.business</a>
+</footer>
+</div>
+<div class="toast" id="toast">Blueprint copied ✓</div>
+
+<script>
+"use strict";
+const DATA = {
+  "AI Agents": {
+    audiences: ["online store owners", "real-estate agents", "clinics and salons", "course creators", "local service businesses", "e-commerce brands"],
+    offers: ["an AI agent that answers customers, recovers abandoned carts and books appointments 24/7", "a team of AI agents that runs support, sales follow-up and reviews while the owner sleeps", "an AI receptionist that qualifies leads and fills the calendar automatically", "an AI agent that writes, schedules and replies to content across every channel"],
+    models: ["$49–$149/month per business", "setup fee + $99/month retainer", "pay per resolved conversation"],
+    channels: ["cold outreach to businesses with slow replies", "before/after demos on short video", "partnerships with local business groups"]
+  },
+  "E-commerce": {
+    audiences: ["pet owners", "home-office workers", "skincare beginners", "new parents", "fitness beginners", "small-space apartment renters"],
+    offers: ["a one-product store with AI-generated ads, reviews and upsells", "a curated subscription box assembled by an AI quiz", "a print-on-demand brand where every design is generated and tested weekly", "a dropshipping store whose product pages, emails and support run on autopilot"],
+    models: ["product margin + subscription upsell", "$29/month membership box", "bundle pricing with AI-tested offers"],
+    channels: ["faceless short videos showing the product in use", "AI UGC-style ads tested in batches", "Pinterest search pins for buyer keywords"]
+  },
+  "Digital Products": {
+    audiences: ["freelancers", "content creators", "students", "small business owners", "job seekers", "language learners"],
+    offers: ["a template pack that turns one skill into a sellable system", "a 7-day email course delivered and sold on autopilot", "an AI prompt library with ready-to-use workflows", "a Notion system that organizes an entire business in one page"],
+    models: ["$19–$79 one-time, sold while you sleep", "free lead magnet → $49 core product", "$9/month template club"],
+    channels: ["save-worthy checklists on Pinterest and Instagram", "build-in-public posts showing sales", "free mini-version in exchange for email"]
+  },
+  "SaaS": {
+    audiences: ["creators", "online stores", "small teams", "agencies", "coaches", "restaurants"],
+    offers: ["a micro-SaaS that turns reviews into ready-to-post content", "a tool that writes and schedules a week of content in 10 minutes", "an AI inbox that drafts replies in your voice", "a dashboard that finds your next customer from public signals"],
+    models: ["$19–$49/month, one-person operation", "free tier → $29/month pro", "annual plan with launch discount"],
+    channels: ["building in public, one episode a day", "free tool as lead magnet", "launch on product directories"]
+  },
+  "Content Brand": {
+    audiences: ["beginners in AI", "people planning a side income", "busy professionals", "students", "creators who hate cameras", "future founders"],
+    offers: ["a faceless brand posting one business idea a day, monetized with digital products", "a daily checklist account that sells templates to its audience", "an AI-narrated channel reviewing tools and earning affiliate income", "a newsletter that turns trends into one actionable idea per week"],
+    models: ["digital products + affiliates", "sponsorships after 10k followers", "$5/month premium newsletter"],
+    channels: ["hook in 3 seconds, save-worthy lists", "Pinterest as a search library", "A/B/C questions to drive comments"]
+  },
+  "Services": {
+    audiences: ["local businesses without a website", "creators who need editing", "stores with abandoned carts", "professionals who need a personal brand", "restaurants with empty weekdays", "coaches who need leads"],
+    offers: ["a productized service: a full brand + website delivered in 7 days with AI", "AI-powered content packs: 30 posts a month, done for you", "a review-and-reputation system installed for local businesses", "an automation audit that saves clients 10 hours a week"],
+    models: ["$499 setup + $199/month", "fixed-price packages, no hourly billing", "performance bonus on results"],
+    channels: ["free teardown videos of real businesses", "DM outreach with a sample deliverable", "case studies posted weekly"]
+  }
+};
+const NAME_A = ["Nova","Loop","Forge","Pilot","Sage","Orbit","Clarity","Momentum","Vertex","Bloom","North","Echo"];
+const NAME_B = ["Works","Labs","HQ","Studio","OS","Pilot","Forge","Loop","Base","Flow","Nest","Stack"];
+const AUTOMATION = ["AI agents handle support, follow-up and reporting", "content, emails and delivery run on autopilot", "one dashboard, zero manual busywork", "AI drafts everything, you approve in minutes"];
+let category = "AI Agents", current = null;
+
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const catsEl = document.getElementById("cats");
+Object.keys(DATA).forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip" + (c === category ? " active" : "");
+  b.textContent = c;
+  b.onclick = () => { category = c; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x === b)); generate(); };
+  catsEl.appendChild(b);
+});
+
+function generate() {
+  const d = DATA[category];
+  const name = pick(NAME_A) + pick(NAME_B);
+  const audience = pick(d.audiences), offer = pick(d.offers);
+  current = {
+    name, category,
+    pitch: `${name} is ${offer} — built for ${audience}.`,
+    audience, offer,
+    model: pick(d.models), channel: pick(d.channels), automation: pick(AUTOMATION),
+    scores: { "Speed to launch": 3 + Math.floor(Math.random()*3), "Automation level": 3 + Math.floor(Math.random()*3), "2027 trend fit": 4 + Math.floor(Math.random()*2) }
+  };
+  document.getElementById("kicker").textContent = category + " • 2027 blueprint";
+  document.getElementById("name").textContent = name;
+  document.getElementById("pitch").textContent = current.pitch;
+  document.getElementById("score").innerHTML = Object.entries(current.scores)
+    .map(([k,v]) => `<div><b>${"●".repeat(v)}${"○".repeat(5-v)}</b>${k}</div>`).join("");
+  const cells = [["Who it serves", audience], ["The offer", offer], ["How it makes money", current.model],
+                 ["First customers", current.channel], ["Automation", current.automation],
+                 ["Why 2027", "AI tools are cheap, audiences expect instant answers, and one person can now run what used to take a team."]];
+  document.getElementById("grid").innerHTML = cells.map(([h,p]) => `<div class="cell"><h3>${h}</h3><p>${p}</p></div>`).join("");
+  const steps = [
+    `Day 1 — Validate: post the idea and ask ${audience} one A/B/C question.`,
+    "Day 2 — Name, logo and one-page landing with a waitlist.",
+    "Day 3 — Build the smallest version that delivers the promise.",
+    "Day 4 — Create 5 pieces of content showing the before/after.",
+    "Day 5 — Outreach: 20 direct messages with a free sample.",
+    "Day 6 — First offer to the waitlist with a launch price.",
+    "Day 7 — Automate delivery and support; post your results in public."
+  ];
+  document.getElementById("steps").innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+  current.steps = steps;
+  document.getElementById("card").classList.add("show");
+  document.getElementById("card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function blueprintText() {
+  if (!current) return "";
+  return `# ${current.name} — ${current.category} (2027)\n\n${current.pitch}\n\n` +
+    `- **Who it serves:** ${current.audience}\n- **The offer:** ${current.offer}\n` +
+    `- **How it makes money:** ${current.model}\n- **First customers:** ${current.channel}\n` +
+    `- **Automation:** ${current.automation}\n\n## 7-day launch plan\n` +
+    current.steps.map((s,i) => `${i+1}. ${s}`).join("\n") +
+    `\n\nGenerated with the CØDI AI Business Idea Generator.\nTurn any idea into a business — early access: https://early-access.codi.business\n`;
+}
+
+document.getElementById("generate").onclick = generate;
+document.getElementById("again").onclick = generate;
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(blueprintText()); }
+  catch (e) {
+    const t = document.createElement("textarea");
+    t.value = blueprintText(); document.body.appendChild(t); t.select();
+    document.execCommand("copy"); t.remove();
+  }
+  const toast = document.getElementById("toast");
+  toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2000);
+};
+document.getElementById("download").onclick = () => {
+  const blob = new Blob([blueprintText()], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = current.name.toLowerCase() + "-blueprint.md";
+  a.click(); URL.revokeObjectURL(a.href);
+};
+generate();
+</script>
+</body>
+</html>
